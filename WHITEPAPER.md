@@ -47,7 +47,7 @@ This means:
                     ▼
 ┌─────────────────────────────────────────────┐
 │           Express Server (API)               │
-│  Auth │ Stripe │ Redis │ Agent Endpoints     │
+│  Auth │ Stripe │ Redis │ Session Index       │
 └──────────────────┬──────────────────────────┘
                    │
                    ▼
@@ -97,7 +97,7 @@ GET  /health                      → Node status + peer count
 
 **Read Path:** Query address history → Fetch transaction data with automatic failover across 7 bridges → Extract OP_RETURN payload → Decrypt with WIF-derived key.
 
-**Zero third-party dependencies.** No WhatsOnChain, no BlockCypher, no rate limits. Pure JavaScript bridge nodes running on $5/month VPS instances, speaking native Bitcoin P2P protocol with 12-20 network peers each.
+**Zero third-party dependencies.** No WhatsOnChain, no BlockCypher, no rate limits. Pure JavaScript bridge nodes running on VPS instances starting at $5/month, speaking native Bitcoin P2P protocol with 12-20 network peers each.
 
 ### 4. On-Chain Storage — OP_RETURN Transactions
 
@@ -133,7 +133,7 @@ Log in on any device with your account:
 
 ## MCP Server — Claude Code Integration
 
-For developers using Claude Code (Anthropic's CLI for VS Code & terminal), Indelible provides an MCP server with 18 tools that bring blockchain-backed memory directly into your workflow.
+For developers using Claude Code (Anthropic's CLI for VS Code & terminal), Indelible provides an MCP server with 20 tools that bring blockchain-backed memory directly into your workflow.
 
 ```bash
 npm install -g indelible-mcp
@@ -165,8 +165,8 @@ Beyond conversations, Indelible stores entire code files and project directories
 | **Sub-Cent Fees** | A typical 10KB session costs ~0.001 cents to store. Fund your wallet once with pennies. |
 | **Instant Propagation** | Transactions propagate in seconds via P2P. No waiting for block confirmations. |
 | **True Immutability** | Once written, it's permanent. Same proof-of-work that secures billions in value. |
-| **Teranode — 1M+ TPS** | As AI agents multiply, the network scales with them. No congestion, no bidding wars. |
-| **Chronicle — Protocol Stability** | Base protocol locked permanently. The foundation Indelible needs to promise "forever." |
+| **Teranode — 1M+ TPS** | Live on mainnet. As AI agents multiply, the network scales with them. No congestion, no bidding wars. |
+| **Chronicle — Protocol Stability** | Base protocol locked since April 2026. The foundation Indelible needs to promise "forever." |
 
 ---
 
@@ -200,11 +200,28 @@ Beyond conversations, Indelible stores entire code files and project directories
 
 | Tier | Price | Saves/month | Features |
 |------|-------|-------------|----------|
-| **Free** | $0 | 50 | Save, load, delta save, file vault, AES-256-GCM encryption |
-| **Pro** | $10/mo | 500 | + Diary AI companion, priority support |
-| **Developer** | $25/mo | Unlimited | + Code vault, project archives, API access, Duo mode |
+| **Free** | $0 | 50 | Save, load, diary, AES-256-GCM encryption |
+| **Pro** | $25/mo | Unlimited | + MCP + CLI, auto-delta saves, Duo mode, Code Vault, live session viewer |
 
 Blockchain fees are separate and paid from your wallet. A dime funds hundreds of saves.
+
+---
+
+## Agent Economy
+
+The title of this whitepaper mentions "Agent Economy" — here's what that means.
+
+AI agents today are stateless and broke. Every task starts from scratch. They can't remember what they did yesterday. They have no wallet, no way to pay for services, and no economic identity. Indelible changes this by giving agents three things:
+
+**Persistent Memory** — An agent that saves sessions to the blockchain has continuity. It remembers past conversations, past decisions, past mistakes. Its context survives restarts, crashes, and device changes. Memory is identity.
+
+**Economic Identity** — Every Indelible user (human or agent) has a BSV wallet. The agent's private key derives both its encryption key (for memory) and its spending key (for payments). One keypair, two capabilities.
+
+**Micropayment Infrastructure** — The federation's x402 middleware (documented in the [Relay Federation whitepaper](https://github.com/indelible-federation/relay-federation)) enables HTTP 402-based micropayments. An agent can pay for services — API calls, data queries, compute — by constructing a BSV transaction and including the txid in the request header. Sub-cent fees make this viable for high-frequency agent workflows.
+
+The combination creates a loop: agents earn by providing services (bridge operators earn x402 revenue), agents pay by consuming services (x402 micropayments), and agents persist by saving memory (on-chain session storage). No central billing system. No API key quotas. Just BSV transactions between autonomous participants.
+
+As Teranode scales to 1M+ TPS, this infrastructure supports millions of agents transacting simultaneously — each with persistent memory, each with a wallet, each paying sub-cent fees.
 
 ---
 
