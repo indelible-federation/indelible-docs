@@ -194,7 +194,7 @@ relay-gateway/    Caddy config for federation gateway
 
 Indelible doesn't run its own infrastructure for transaction relay, UTXO lookups, or blockchain reads. It doesn't need to.
 
-The [Indelible Federation](https://github.com/indelible-federation/relay-federation) is the mycelium — seven SPV bridges connected to BSV full nodes and Teranode's gossip network, syncing headers, relaying transactions, and serving a full REST API.
+The [Indelible Federation](https://github.com/indelible-federation/relay-federation) is the mycelium — seven SPV Nodes connected to BSV full nodes and Teranode's gossip network, syncing headers, relaying transactions, and serving a full REST API.
 
 Indelible taps into this mesh the same way any app would:
 
