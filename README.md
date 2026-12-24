@@ -1,3 +1,5 @@
+> **Written in May 2026 for an earlier version.** Some of it is no longer right. The new guides come with version 6.0.0.
+
 # Indelible
 
 ### Permanent Memory for AI — Rooted in the Mycelium
