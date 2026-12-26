@@ -1,3 +1,5 @@
+> **Written in May 2026 for an earlier version. Some of it is no longer right.**
+
 # Indelible: Sovereign Memory & Agent Economy on BSV
 
 **Technical Whitepaper v3.0**
